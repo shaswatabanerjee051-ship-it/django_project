@@ -1,0 +1,42 @@
+{% extends 'admission/base.html' %}
+{% block content %}
+<h2>Student Admissions</h2>
+<div class="table-responsive">
+  <table class="table table-bordered table-striped">
+    <thead class="thead-light">
+      <tr>
+        <th>First</th>
+        <th>Last</th>
+        <th>State</th>
+        <th>City</th>
+        <th>Pin</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Added</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for s in students %}
+      <tr>
+        <td>{{ s.first_name }}</td>
+        <td>{{ s.last_name }}</td>
+        <td>{{ s.state }}</td>
+        <td>{{ s.city }}</td>
+        <td>{{ s.pin_code }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.phone }}</td>
+        <td>{{ s.created_at|date:"Y-m-d H:i" }}</td>
+        <td>
+          <a href="{% url 'edit_student' s.pk %}" class="btn btn-sm btn-warning">Edit</a>
+          <a href="{% url 'delete_student' s.pk %}" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="9" class="text-center">No records found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<a href="{% url 'home' %}" class="btn btn-secondary">Back to Home</a>
+{% endblock %}

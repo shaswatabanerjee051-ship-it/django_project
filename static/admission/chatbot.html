@@ -1,0 +1,51 @@
+{% extends 'admission/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container py-5 d-flex justify-content-center">
+  <div class="card shadow-sm" style="max-width: 400px; width: 100%;">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <span>College Chatbot 🤖</span>
+      <button class="btn btn-sm btn-light" onclick="this.closest('.card').style.display='none';">&times;</button>
+    </div>
+    <div class="card-body" id="chat-messages" style="height: 300px; overflow-y: auto;">
+      <div class="mb-2"><b>Bot:</b> Hello! I am your college assistant. 😊</div>
+    </div>
+    <div class="card-footer">
+      <div class="input-group">
+        <input type="text" id="chat-input" class="form-control" placeholder="Type your message...">
+        <button class="btn btn-primary" type="button" onclick="sendMessage()">Send</button>
+      </div>
+      <small class="form-text text-muted mt-1">
+        This is a local demo chatbot.
+      </small>
+    </div>
+  </div>
+</div>
+
+<script>
+function sendMessage() {
+  var input = document.getElementById('chat-input');
+  var messages = document.getElementById('chat-messages');
+  var msg = input.value.trim();
+  if(msg === "") return;
+
+  // User message
+  var userMsg = document.createElement('div');
+  userMsg.innerHTML = "<b>You:</b> " + msg;
+  userMsg.classList.add('mb-2');
+  messages.appendChild(userMsg);
+
+  // Bot response
+  var botMsg = document.createElement('div');
+  botMsg.innerHTML = "<b>Bot:</b> I am just a demo bot!";
+  botMsg.classList.add('mb-2', 'text-muted');
+  messages.appendChild(botMsg);
+
+  // Scroll to bottom
+  messages.scrollTop = messages.scrollHeight;
+  input.value = '';
+}
+</script>
+
+{% endblock %}
